@@ -1,0 +1,287 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN SYSTEM UTILITIES
+   Follows BEM naming: Block__Element--Modifier
+   These combine multiple Tailwind primitives into semantic,
+   reusable class names for the lingua learning app.
+   ============================================================ */
+
+@theme {
+  /* ==============================
+     PRIMARY COLORS
+  ============================== */
+  --color-lingua-purple: #6c4ef5;
+  --color-lingua-deep-purple: #5b3bf6;
+  --color-lingua-blue: #4d88ff;
+  --color-lingua-green: #21c16b;
+
+  /* ==============================
+     SEMANTIC COLORS
+  ============================== */
+  --color-success: #21c16b;
+  --color-warning: #ffcb00;
+  --color-streak: #ff8a00;
+  --color-error: #ff4d4f;
+  --color-info: #4d88ff;
+
+  /* ==============================
+     NEUTRAL COLORS
+  ============================== */
+  --color-text-primary: #001328;
+  --color-text-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-surface: #f6f7fb;
+  --color-background: #ffffff;
+
+  /* ==============================
+     FONT FAMILIES
+  ============================== */
+  --font-poppins: "Poppins-Regular";
+  --font-poppins-medium: "Poppins-Medium";
+  --font-poppins-semibold: "Poppins-SemiBold";
+  --font-poppins-bold: "Poppins-Bold";
+
+  /* ==============================
+     TAILWIND COLOR ALIASES
+     Mapeamento semântico para uso
+     direto nas classes Tailwind v4:
+     bg-brand-purple, text-semantic-success, etc.
+  ============================== */
+
+  /* Brand */
+  --color-brand-purple: var(--color-lingua-purple);
+  --color-brand-deep-purple: var(--color-lingua-deep-purple);
+  --color-brand-blue: var(--color-lingua-blue);
+  --color-brand-green: var(--color-lingua-green);
+
+  /* Semantic */
+  --color-semantic-success: var(--color-success);
+  --color-semantic-warning: var(--color-warning);
+  --color-semantic-streak: var(--color-streak);
+  --color-semantic-error: var(--color-error);
+  --color-semantic-info: var(--color-info);
+
+  /* Neutral */
+  --color-neutral-primary: var(--color-text-primary);
+  --color-neutral-secondary: var(--color-text-secondary);
+  --color-neutral-border: var(--color-border);
+  --color-neutral-surface: var(--color-surface);
+  --color-neutral-bg: var(--color-background);
+}
+
+@layer components {
+  /* ──────────────────────────────────────────────────────────
+     TYPOGRAPHY UTILITIES
+     Block: text
+     Modifiers: --h1  --h2  --h3  --h4
+                --body-lg  --body-md  --body-sm  --caption
+     Usage: <Text className="text--h1">Page Title</Text>
+     ────────────────────────────────────────────────────────── */
+
+  .text--h1 {
+    @apply text-h1 font-poppins-bold;
+  }
+
+  .text--h2 {
+    @apply text-h2 font-poppins-semibold;
+  }
+
+  .text--h3 {
+    @apply text-h3 font-poppins-semibold;
+  }
+
+  .text--h4 {
+    @apply text-h4 font-poppins-medium;
+  }
+
+  .text--body-lg {
+    @apply text-body-lg font-poppins;
+  }
+
+  .text--body-md {
+    @apply text-body-md font-poppins;
+  }
+
+  .text--body-sm {
+    @apply text-body-sm font-poppins;
+  }
+
+  .text--caption {
+    @apply text-caption font-poppins;
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     BUTTON UTILITIES
+     Block: btn
+     Modifiers: --primary  --secondary  --ghost
+                --success  --danger  --streak
+     Usage: <TouchableOpacity style={styles.btn} className="btn--primary">
+     Note: Use StyleSheet for Pressable/TouchableOpacity pressed states
+           (see AGENTS.md Style Exception Rules).
+     ────────────────────────────────────────────────────────── */
+
+  .btn {
+    @apply rounded-2xl items-center justify-center px-6 py-3.5;
+  }
+
+  .btn--primary {
+    @apply btn bg-brand-purple;
+  }
+
+  .btn--secondary {
+    @apply btn bg-neutral-surface border border-neutral-border;
+  }
+
+  .btn--ghost {
+    @apply btn bg-transparent;
+  }
+
+  .btn--success {
+    @apply btn bg-semantic-success;
+  }
+
+  .btn--danger {
+    @apply btn bg-semantic-error;
+  }
+
+  .btn--streak {
+    @apply btn bg-semantic-streak;
+  }
+
+  .btn__label--primary {
+    @apply text-body-lg font-poppins-semibold text-white;
+  }
+
+  .btn__label--secondary {
+    @apply text-body-lg font-poppins-semibold text-neutral-primary;
+  }
+
+  .btn__label--ghost {
+    @apply text-body-lg font-poppins-semibold text-brand-purple;
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     CARD UTILITIES
+     Block: card
+     Modifiers: --elevated  --bordered  --flat
+     Usage: <View className="card--elevated">
+     ────────────────────────────────────────────────────────── */
+
+  .card {
+    @apply bg-white rounded-2xl p-4;
+  }
+
+  .card--elevated {
+    @apply card shadow-sm;
+  }
+
+  .card--bordered {
+    @apply card border border-neutral-border;
+  }
+
+  .card--flat {
+    @apply card bg-neutral-surface;
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     BADGE UTILITIES
+     Block: badge
+     Modifiers: --success  --warning  --streak  --error  --info
+     Usage: <View className="badge--success"><Text>+10 XP</Text></View>
+     ────────────────────────────────────────────────────────── */
+
+  .badge {
+    @apply rounded-full px-3 py-1 items-center justify-center self-start;
+  }
+
+  .badge--success {
+    @apply badge bg-semantic-success/10;
+  }
+
+  .badge--warning {
+    @apply badge bg-semantic-warning/10;
+  }
+
+  .badge--streak {
+    @apply badge bg-semantic-streak/10;
+  }
+
+  .badge--error {
+    @apply badge bg-semantic-error/10;
+  }
+
+  .badge--info {
+    @apply badge bg-semantic-info/10;
+  }
+
+  .badge__label--success {
+    @apply text-caption font-poppins-semibold text-semantic-success;
+  }
+
+  .badge__label--warning {
+    @apply text-caption font-poppins-semibold text-semantic-warning;
+  }
+
+  .badge__label--streak {
+    @apply text-caption font-poppins-semibold text-semantic-streak;
+  }
+
+  .badge__label--error {
+    @apply text-caption font-poppins-semibold text-semantic-error;
+  }
+
+  .badge__label--info {
+    @apply text-caption font-poppins-semibold text-semantic-info;
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     SCREEN UTILITIES
+     Block: screen
+     Usage: top-level layout wrappers
+     Note: Do not add SafeAreaView here — use StyleSheet (AGENTS.md)
+     ────────────────────────────────────────────────────────── */
+
+  .screen {
+    @apply flex-1 bg-neutral-bg;
+  }
+
+  .screen__content {
+    @apply flex-1 px-5;
+  }
+
+  .screen__header {
+    @apply px-5 py-4;
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     DIVIDER UTILITIES
+     Block: divider
+     ────────────────────────────────────────────────────────── */
+
+  .divider {
+    @apply h-px bg-neutral-border w-full;
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     INPUT UTILITIES
+     Block: input
+     Note: Use StyleSheet for underlineColorAndroid and
+           other RN-specific input props (AGENTS.md)
+     ────────────────────────────────────────────────────────── */
+
+  .input {
+    @apply bg-neutral-surface border border-neutral-border rounded-xl px-4 h-14
+           text-body-md font-poppins text-neutral-primary;
+  }
+
+  .input--focused {
+    @apply input border-brand-purple;
+  }
+
+  .input--error {
+    @apply input border-semantic-error;
+  }
+}
